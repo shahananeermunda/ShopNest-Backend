@@ -79,6 +79,38 @@ const productSchema = new mongoose.Schema({
     onSale: {
         type: Boolean,
         default: false
+    },
+
+    discountPercentage: {
+        type: Number,
+        default: 0,
+        min: [0, 'Discount cannot be negative']
+    },
+
+    brand: {
+        type: String,
+        trim: true,
+        default: 'ShopNest'
+    },
+
+    subcategory: {
+        type: String,
+        trim: true
+    },
+
+    originalPrice: {
+        type: Number,
+        min: [0, 'Original price cannot be negative']
+    },
+
+    currentPrice: {
+        type: Number,
+        min: [0, 'Current price cannot be negative']
+    },
+
+    badge: {
+        type: String,
+        trim: true
     }
 
 }, { timestamps: true });

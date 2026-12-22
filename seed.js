@@ -1,123 +1,54 @@
-
 require('dotenv').config();
 
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 const Product = require('./models/Product');
 
-// Sample ShopNest products
 const products = [
     {
-        name: 'Wireless Headphones',
-        description: 'Bluetooth wireless headphones with clear sound and comfortable ear cushions.',
-        price: 1999,
-        category: 'electronics',
-        image: 'https://placehold.co/600x600?text=Headphones',
-        stock: 20,
-        sizes: [],
+        name: 'Oxford Shoes',
+        description: 'Oxford Shoes from ShopNest. A demo product listing for the footwear collection.',
+        price: 2699,
+        category: 'footwear',
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&h=600&q=85&ixlib=rb-4.1.0&shopnest=79',
+        discountPercentage: 15,
         rating: 4.5,
+        brand: 'ShopNest',
+        subcategory: 'Formal & Work Shoes',
+        originalPrice: 2699,
+        currentPrice: 2294,
+        badge: 'sale',
         onSale: true
     },
     {
         name: 'Smart Watch',
-        description: 'Smart watch with fitness tracking and notification features.',
-        price: 2499,
+        description: 'Smart Watch from ShopNest. A demo product listing for the electronics collection.',
+        price: 3299,
         category: 'electronics',
-        image: 'https://placehold.co/600x600?text=Smart+Watch',
-        stock: 15,
-        sizes: [],
-        rating: 4.2,
-        onSale: false
-    },
-    {
-        name: 'Casual Sneakers',
-        description: 'Lightweight everyday sneakers with a comfortable sole.',
-        price: 1499,
-        category: 'footwear',
-        image: 'https://placehold.co/600x600?text=Sneakers',
-        stock: 25,
-        sizes: ['6', '7', '8', '9', '10'],
-        rating: 4.4,
-        onSale: true
-    },
-    {
-        name: 'Classic T-Shirt',
-        description: 'Soft cotton casual T-shirt for everyday wear.',
-        price: 799,
-        category: 'clothing',
-        image: 'https://placehold.co/600x600?text=T-Shirt',
-        stock: 40,
-        sizes: ['S', 'M', 'L', 'XL'],
-        rating: 4.1,
-        onSale: false
-    },
-    {
-        name: 'Denim Jeans',
-        description: 'Classic fit denim jeans suitable for casual outfits.',
-        price: 1299,
-        category: 'clothing',
-        image: 'https://placehold.co/600x600?text=Jeans',
-        stock: 18,
-        sizes: ['28', '30', '32', '34', '36'],
+        image: 'https://izoleapv4-prod-assets.izoleap.com/izoleap_m_31/pims/cp_img/68062PP02K_2-image1_v1786197910097.webp',
+        discountPercentage: 20,
         rating: 4.6,
-        onSale: true
-    },
-    {
-        name: 'Running Shoes',
-        description: 'Comfortable running shoes designed for daily activities.',
-        price: 2199,
-        category: 'footwear',
-        image: 'https://placehold.co/600x600?text=Running+Shoes',
-        stock: 12,
-        sizes: ['6', '7', '8', '9', '10'],
-        rating: 4.7,
-        onSale: false
-    },
-    {
-        name: 'JavaScript Programming Book',
-        description: 'A beginner-friendly guide to learning JavaScript programming.',
-        price: 599,
-        category: 'book',
-        image: 'https://placehold.co/600x600?text=JavaScript+Book',
-        stock: 30,
-        sizes: [],
-        rating: 4.3,
-        onSale: true
-    },
-    {
-        name: 'Laptop Backpack',
-        description: 'Spacious backpack with a dedicated laptop compartment.',
-        price: 999,
-        category: 'clothing',
-        image: 'https://placehold.co/600x600?text=Backpack',
-        stock: 22,
-        sizes: [],
-        rating: 4.0,
+        brand: 'ShopNest',
+        subcategory: 'Smart Home & Wearables',
+        originalPrice: 3299,
+        currentPrice: 2639,
+        badge: 'new',
         onSale: false
     }
 ];
 
-// Insert or update sample products
 const seedProducts = async () => {
     try {
         await connectDB();
 
-        for (const product of products) {
-            await Product.updateOne(
-                { name: product.name },
-                { $set: product },
-                {
-                    upsert: true,
-                    runValidators: true
-                }
-            );
-        }
+        await Product.deleteMany({});
+        await Product.insertMany(products);
 
-        console.log('Sample products added successfully!');
-        console.log(`${products.length} sample products processed.`);
+        console.log('Existing products removed and new products seeded successfully!');
+        console.log(`${products.length} products inserted.`);
 
     } catch (error) {
-        console.error('Error adding sample products:', error.message);
+        console.error('Error seeding products:', error.message);
         process.exitCode = 1;
 
     } finally {
